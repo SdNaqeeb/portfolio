@@ -1,86 +1,111 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/Providers";
-import Header from "@/components/Header";
+import { site, socials } from "@/lib/site";
+import MotionProvider from "@/components/motion/MotionProvider";
+import Backdrop from "@/components/Backdrop";
+import Shell from "@/components/Shell";
 import Footer from "@/components/Footer";
-import FloatingActionButton from "@/components/FloatingActionButton";
-import LoadingScreen from "@/components/LoadingScreen";
-import {
-  GamingCursor,
-  ValorantScene,
-  SmoothScroll,
-  PageTransitions,
-} from "@/components/ClientComponents";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
 });
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+});
+
+const title = `${site.name} — ${site.role}`;
+const description =
+  "Front-end engineer building AI-native web and mobile products. React, Next.js, React Native, and RAG pipelines — from real-time features to apps live on the Google Play Store.";
 
 export const metadata: Metadata = {
-  title: "Syed Naqeeb | Full-Stack Developer",
-  description:
-    "Portfolio of Syed Naqeeb - Full-Stack Developer specializing in ReactJS, React Native, and the MERN Stack.",
-  keywords: [
-    "Full-Stack Developer",
-    "React.js",
-    "React Native",
-    "MERN Stack",
-    "Node.js",
-    "MongoDB",
-  ],
-  authors: [{ name: "Syed Naqeeb" }],
-  openGraph: {
-    title: "Syed Naqeeb | Full-Stack Developer",
-    description: "Portfolio of Syed Naqeeb - Full-Stack Developer",
-    type: "website",
+  metadataBase: new URL(site.url),
+  title: {
+    default: title,
+    template: `%s — ${site.name}`,
   },
+  description,
+  keywords: [
+    "Syed Naqeeb",
+    "Front-End Developer",
+    "React Developer",
+    "Next.js Developer",
+    "React Native",
+    "AI Developer",
+    "Hyderabad",
+    "Portfolio",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: site.url,
+    siteName: site.name,
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  alternates: { canonical: site.url },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05060A",
+  colorScheme: "dark",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  url: site.url,
+  address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
+  sameAs: [socials.github, socials.linkedin],
+  knowsAbout: ["React", "Next.js", "React Native", "TypeScript", "Django", "RAG"],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const bodyClass = [
-    geistSans.variable,
-    geistMono.variable,
-    "antialiased",
-    "bg-background",
-    "text-foreground"
-  ].join(" ");
-
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={bodyClass}>
-        <Providers>
-          <SmoothScroll>
-            {/* Page transition overlay */}
-            <PageTransitions />
-
-            {/* Valorant 3D Background Scene - lazy loaded */}
-            <ValorantScene />
-
-            {/* Custom Gaming Cursor - lazy loaded */}
-            <GamingCursor />
-
-            <LoadingScreen />
-            <Header />
-            <main className="relative" data-barba="wrapper">
-              <div data-barba="container">
-                {children}
-              </div>
-            </main>
-            <Footer />
-            <FloatingActionButton />
-          </SmoothScroll>
-        </Providers>
+    <html lang="en" className="dark">
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable} grain antialiased`}
+      >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <MotionProvider>
+          <Backdrop />
+          <Shell />
+          <main className="relative">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
