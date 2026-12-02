@@ -4,20 +4,20 @@
    Design tokens — cinematic dark
    ============================================================ */
 @theme {
-  --color-bg: #05060a;
-  --color-bg-soft: #080a10;
-  --color-surface: #0b0d13;
-  --color-surface-2: #101319;
+  --color-bg: #070606;
+  --color-bg-soft: #0b0a09;
+  --color-surface: #0f0d0c;
+  --color-surface-2: #161312;
   --color-line: rgba(255, 255, 255, 0.07);
   --color-line-strong: rgba(255, 255, 255, 0.14);
 
-  --color-fg: #f4f5f7;
-  --color-muted: #8b919c;
-  --color-faint: #565c66;
+  --color-fg: #f6f2ea;
+  --color-muted: #9b948b;
+  --color-faint: #615a53;
 
-  --color-accent: #5ee7ff;
-  --color-accent-2: #7c5cff;
-  --color-accent-3: #f472b6;
+  --color-accent: #FFB15C;
+  --color-accent-2: #FF6B2C;
+  --color-accent-3: #FF3D77;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -63,12 +63,12 @@ body {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1d212a;
+  background: #241f1c;
   border-radius: 999px;
   border: 3px solid var(--color-bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2c313c;
+  background: #38302b;
 }
 
 :focus-visible {
@@ -84,7 +84,7 @@ body {
   background: linear-gradient(
     100deg,
     var(--color-accent) 0%,
-    #a5b4fc 40%,
+    #FF8A3D 40%,
     var(--color-accent-2) 75%,
     var(--color-accent-3) 100%
   );

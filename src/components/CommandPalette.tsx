@@ -187,7 +187,7 @@ export default function CommandPalette({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D13]/95 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)]"
+            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0f0d0c]/95 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)]"
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"

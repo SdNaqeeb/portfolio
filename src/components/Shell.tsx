@@ -51,7 +51,7 @@ export default function Shell() {
       >
         <div
           className="h-full w-full"
-          style={{ background: "linear-gradient(90deg,#5EE7FF,#7C5CFF,#F472B6)" }}
+          style={{ background: "linear-gradient(90deg,#FFB15C,#FF6B2C,#FF3D77)" }}
         />
       </m.div>
 

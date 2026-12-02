@@ -4,6 +4,8 @@ import { about, site, stats } from "@/lib/site";
 import Reveal from "@/components/motion/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import Counter from "@/components/Counter";
+import PortraitReveal from "@/components/fx/PortraitReveal";
+import ScrubText from "@/components/fx/ScrubText";
 
 export default function About() {
   return (
@@ -17,7 +19,8 @@ export default function About() {
 
         <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Portrait — graded to sit inside the dark palette, full colour on hover */}
-          <Reveal direction="right" className="lg:col-span-5">
+          <div className="lg:col-span-5">
+            <PortraitReveal src={site.photo}>
             <div className="group relative">
               <div className="relative overflow-hidden rounded-3xl border border-white/10">
                 <Image
@@ -35,14 +38,14 @@ export default function About() {
                   className="pointer-events-none absolute inset-0 mix-blend-color opacity-70 transition-opacity duration-700 group-hover:opacity-0"
                   style={{
                     background:
-                      "linear-gradient(150deg,#5EE7FF 0%,#7C5CFF 55%,#F472B6 100%)",
+                      "linear-gradient(150deg,#FFB15C 0%,#FF6B2C 55%,#FF3D77 100%)",
                   }}
                 />
                 <div
                   className="pointer-events-none absolute inset-0 transition-opacity duration-700 group-hover:opacity-40"
                   style={{
                     background:
-                      "radial-gradient(ellipse 80% 70% at 50% 35%, transparent 25%, rgba(5,6,10,0.85) 100%)",
+                      "radial-gradient(ellipse 80% 70% at 50% 35%, transparent 25%, rgba(7,6,6,0.85) 100%)",
                   }}
                 />
 
@@ -59,14 +62,14 @@ export default function About() {
               <span className="absolute -top-px -left-px h-6 w-6 rounded-tl-3xl border-t-2 border-l-2 border-white/25" />
               <span className="absolute -right-px -bottom-px h-6 w-6 rounded-br-3xl border-r-2 border-b-2 border-white/25" />
             </div>
-          </Reveal>
+            </PortraitReveal>
+          </div>
 
           <div className="lg:col-span-7">
-            <Reveal>
-              <p className="font-display text-[clamp(1.25rem,2.6vw,1.85rem)] leading-[1.35] font-semibold tracking-[-0.025em] text-white/90">
-                {about.headline}
-              </p>
-            </Reveal>
+            <ScrubText
+              text={about.headline}
+              className="font-display text-[clamp(1.4rem,3vw,2.2rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-white"
+            />
 
             <div className="mt-8 space-y-5">
               {about.paragraphs.map((p, i) => (
@@ -80,7 +83,7 @@ export default function About() {
             <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.05] sm:grid-cols-4">
               {stats.map((s, i) => (
                 <Reveal key={s.label} delay={0.1 + i * 0.07}>
-                  <div className="h-full bg-[#0B0D13] p-5">
+                  <div className="h-full bg-[#0f0d0c] p-5">
                     <p className="font-display text-3xl font-bold tracking-tight text-white">
                       <Counter
                         to={s.value}

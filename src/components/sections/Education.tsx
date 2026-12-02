@@ -16,12 +16,12 @@ export default function Education() {
         <div className="mt-16 grid gap-5 lg:grid-cols-5">
           {/* Degree */}
           <Reveal className="lg:col-span-2">
-            <div className="relative h-full overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0B0D13]/60 p-8 backdrop-blur-sm">
+            <div className="relative h-full overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0f0d0c]/60 p-8 backdrop-blur-sm">
               <div
                 className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-40"
                 style={{
                   background:
-                    "radial-gradient(400px circle at 30% 0%, #5EE7FF1F, transparent 70%)",
+                    "radial-gradient(400px circle at 30% 0%, #FFB15C1F, transparent 70%)",
                 }}
               />
               <div className="relative">
@@ -52,7 +52,7 @@ export default function Education() {
 
           {/* Certifications */}
           <Reveal delay={0.1} className="lg:col-span-3">
-            <div className="h-full rounded-3xl border border-white/[0.07] bg-[#0B0D13]/60 p-8 backdrop-blur-sm">
+            <div className="h-full rounded-3xl border border-white/[0.07] bg-[#0f0d0c]/60 p-8 backdrop-blur-sm">
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-accent-2">
                   <ShieldCheck size={20} />
@@ -66,7 +66,7 @@ export default function Education() {
                 {certifications.map((c) => (
                   <li
                     key={c}
-                    className="bg-[#0B0D13] px-4 py-3.5 text-[13px] text-white/60 transition-colors hover:bg-[#101319] hover:text-white/90"
+                    className="bg-[#0f0d0c] px-4 py-3.5 text-[13px] text-white/60 transition-colors hover:bg-[#161312] hover:text-white/90"
                   >
                     {c}
                   </li>

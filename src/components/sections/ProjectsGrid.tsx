@@ -29,7 +29,7 @@ function Card({
       layoutId={`card-${project.id}`}
       onClick={onOpen}
       transition={spring}
-      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0B0D13]/60 p-6 backdrop-blur-sm sm:p-8"
+      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0f0d0c]/60 p-6 backdrop-blur-sm sm:p-8"
       whileHover={{ y: -4 }}
     >
       {/* Accent wash that blooms on hover */}
@@ -119,7 +119,7 @@ function Card({
   );
 }
 
-function Detail({
+export function Detail({
   project,
   onClose,
 }: {
@@ -150,7 +150,7 @@ function Detail({
       <m.article
         layoutId={`card-${project.id}`}
         transition={spring}
-        className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-[#0B0D13] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.95)]"
+        className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-[#0f0d0c] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.95)]"
         role="dialog"
         aria-modal="true"
         aria-label={project.title}

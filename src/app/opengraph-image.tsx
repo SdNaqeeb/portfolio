@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#05060A",
+          background: "#070606",
           padding: "72px",
           position: "relative",
         }}
@@ -29,7 +29,7 @@ export default function OpengraphImage() {
             height: 700,
             borderRadius: 9999,
             background:
-              "radial-gradient(circle, rgba(94,231,255,0.30) 0%, rgba(5,6,10,0) 68%)",
+              "radial-gradient(circle, rgba(255,177,92,0.30) 0%, rgba(7,6,6,0) 68%)",
           }}
         />
         <div
@@ -41,7 +41,7 @@ export default function OpengraphImage() {
             height: 760,
             borderRadius: 9999,
             background:
-              "radial-gradient(circle, rgba(124,92,255,0.30) 0%, rgba(5,6,10,0) 68%)",
+              "radial-gradient(circle, rgba(124,92,255,0.30) 0%, rgba(7,6,6,0) 68%)",
           }}
         />
 
@@ -64,7 +64,7 @@ export default function OpengraphImage() {
           </div>
           <div
             style={{
-              color: "#8B919C",
+              color: "#9b948b",
               fontSize: 20,
               letterSpacing: 4,
               textTransform: "uppercase",
@@ -79,7 +79,7 @@ export default function OpengraphImage() {
             style={{
               fontSize: 132,
               fontWeight: 700,
-              color: "#F4F5F7",
+              color: "#f6f2ea",
               letterSpacing: -6,
               lineHeight: 1,
               display: "flex",
@@ -91,7 +91,7 @@ export default function OpengraphImage() {
             style={{
               marginTop: 24,
               fontSize: 40,
-              color: "#5EE7FF",
+              color: "#FFB15C",
               letterSpacing: -1,
               display: "flex",
             }}
@@ -104,7 +104,7 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             gap: 14,
-            color: "#565C66",
+            color: "#615a53",
             fontSize: 22,
             letterSpacing: 2,
           }}
